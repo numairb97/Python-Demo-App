@@ -26,16 +26,13 @@ RUN apt-get -y install wget
 RUN apt-get -y install zip
 RUN apt-get -y install unzip
 RUN apt-get -y install git
-RUN apt-get -y install python-dev
+RUN apt-get -y install python3 python3-dev python3-pip python3-venv
 RUN apt-get -y install postgresql
 RUN apt-get -y install libpq-dev
 RUN apt-get -y install postgresql-client
 RUN apt-get -y install mysql-server
-RUN apt-get -y install python-mysqldb
+RUN apt-get -y install python3-mysqldb
 RUN apt-get -y install siege
-ADD /distribute_setup.py /tmp/
-RUN python /tmp/distribute_setup.py
-RUN easy_install pip
-RUN pip install virtualenv
+RUN pip3 install virtualenv
 
 ##################### INSTALLATION END #####################
